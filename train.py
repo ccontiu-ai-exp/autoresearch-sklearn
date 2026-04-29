@@ -1,7 +1,9 @@
 import json
 import time
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
 
 TIME_BUDGET_SECONDS = 60
 
@@ -19,11 +21,10 @@ def train():
 
     # --- Agent modifies below this line ---
 
-    model = RandomForestClassifier(
-        n_estimators=100,
-        max_depth=None,
-        random_state=42,
-    )
+    model = Pipeline([
+        ("scaler", StandardScaler()),
+        ("svc", SVC(kernel="rbf", C=10, gamma="scale", random_state=42)),
+    ])
     model.fit(X_train, y_train)
 
     # --- Agent modifies above this line ---
