@@ -1,9 +1,7 @@
 import json
 import time
 import numpy as np
-from sklearn.svm import SVC
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import Pipeline
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 
 TIME_BUDGET_SECONDS = 60
 
@@ -21,10 +19,7 @@ def train():
 
     # --- Agent modifies below this line ---
 
-    model = Pipeline([
-        ("scaler", StandardScaler()),
-        ("svc", SVC(kernel="rbf", C=10, gamma="scale", random_state=42)),
-    ])
+    model = LinearDiscriminantAnalysis(solver="svd")
     model.fit(X_train, y_train)
 
     # --- Agent modifies above this line ---
